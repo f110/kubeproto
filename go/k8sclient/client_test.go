@@ -7,10 +7,18 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	sdktrace "go.opentelemetry.io/otel/sdk/trace"
+	"go.opentelemetry.io/otel/sdk/trace/tracetest"
+	"go.opentelemetry.io/otel/trace"
+	"go.opentelemetry.io/otel/trace/noop"
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/client-go/rest"
 
 	"go.f110.dev/kubeproto/go/apis/appsv1"
+	"go.f110.dev/kubeproto/go/apis/corev1"
 	"go.f110.dev/kubeproto/go/apis/metav1"
 	"go.f110.dev/kubeproto/go/internal/assertion"
 )
@@ -138,4 +146,76 @@ func TestPatchClusterScopedSubresource(t *testing.T) {
 	assertion.Equal(t, "/api/v1/namespaces/test/status", req.URL.Path)
 	assertion.Equal(t, "application/json-patch+json", req.Header.Get("Content-Type"))
 	assertion.Equal(t, string(patch), string(body))
+}
+
+func TestTrace(t *testing.T) {
+	sr := tracetest.NewSpanRecorder()
+	otel.SetTracerProvider(sdktrace.NewTracerProvider(sdktrace.WithSpanProcessor(sr)))
+	t.Cleanup(func() { otel.SetTracerProvider(noop.NewTracerProvider()) })
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if r.Method == http.MethodGet {
+			w.WriteHeader(http.StatusNotFound)
+			w.Write([]byte(`{"apiVersion":"v1","kind":"Status","status":"Failure","reason":"NotFound","code":404}`))
+			return
+		}
+		w.Write([]byte(`{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"test","namespace":"default"}}`))
+	}))
+	t.Cleanup(srv.Close)
+	s, err := NewSet(&rest.Config{Host: srv.URL})
+	assertion.MustNoError(t, err)
+
+	_, err = s.AppsV1.UpdateStatusDeployment(
+		t.Context(),
+		&appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Name: "test", Namespace: metav1.NamespaceDefault}},
+		metav1.UpdateOptions{},
+	)
+	assertion.MustNoError(t, err)
+	_, err = s.AppsV1.GetDeployment(t.Context(), metav1.NamespaceDefault, "test", metav1.GetOptions{})
+	if err == nil {
+		t.Fatal("expected error")
+	}
+	_, err = s.CoreV1.ApplyNamespace(t.Context(), &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: "test"}}, metav1.ApplyOptions{FieldManager: "test"})
+	assertion.MustNoError(t, err)
+
+	spans := sr.Ended()
+	assertion.Len(t, spans, 3)
+
+	assertion.Equal(t, "update deployments", spans[0].Name())
+	assertion.Equal(t, trace.SpanKindClient, spans[0].SpanKind())
+	assertSpanAttributes(t, map[attribute.Key]string{
+		"k8s.client.verb":        "update",
+		"k8s.client.resource":    "deployments",
+		"k8s.client.subresource": "status",
+		"k8s.client.namespace":   "default",
+		"k8s.client.name":        "test",
+	}, spans[0])
+	assertion.Equal(t, codes.Unset, spans[0].Status().Code)
+
+	assertion.Equal(t, "get deployments", spans[1].Name())
+	assertSpanAttributes(t, map[attribute.Key]string{
+		"k8s.client.verb":      "get",
+		"k8s.client.resource":  "deployments",
+		"k8s.client.namespace": "default",
+		"k8s.client.name":      "test",
+	}, spans[1])
+	assertion.Equal(t, codes.Error, spans[1].Status().Code)
+	assertion.Len(t, spans[1].Events(), 1)
+
+	assertion.Equal(t, "patch namespaces", spans[2].Name())
+	assertSpanAttributes(t, map[attribute.Key]string{
+		"k8s.client.verb":     "patch",
+		"k8s.client.resource": "namespaces",
+		"k8s.client.name":     "test",
+	}, spans[2])
+}
+
+func assertSpanAttributes(t *testing.T, expected map[attribute.Key]string, s sdktrace.ReadOnlySpan) {
+	t.Helper()
+
+	assertion.Len(t, s.Attributes(), len(expected))
+	for _, v := range s.Attributes() {
+		assertion.Equal(t, expected[v.Key], v.Value.AsString())
+	}
 }
