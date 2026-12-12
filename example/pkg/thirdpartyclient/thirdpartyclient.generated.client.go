@@ -1399,11 +1399,11 @@ func (f *CertManagerIoV1Informer) CertificateInformer() cache.SharedIndexInforme
 	return f.cache.Write(&certmanagerv1.Certificate{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListCertificate(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListCertificate(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchCertificate(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchCertificate(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&certmanagerv1.Certificate{},
@@ -1421,11 +1421,11 @@ func (f *CertManagerIoV1Informer) CertificateRequestInformer() cache.SharedIndex
 	return f.cache.Write(&certmanagerv1.CertificateRequest{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListCertificateRequest(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListCertificateRequest(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchCertificateRequest(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchCertificateRequest(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&certmanagerv1.CertificateRequest{},
@@ -1443,11 +1443,11 @@ func (f *CertManagerIoV1Informer) ClusterIssuerInformer() cache.SharedIndexInfor
 	return f.cache.Write(&certmanagerv1.ClusterIssuer{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListClusterIssuer(context.TODO(), metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListClusterIssuer(ctx, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchClusterIssuer(context.TODO(), metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchClusterIssuer(ctx, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&certmanagerv1.ClusterIssuer{},
@@ -1465,11 +1465,11 @@ func (f *CertManagerIoV1Informer) IssuerInformer() cache.SharedIndexInformer {
 	return f.cache.Write(&certmanagerv1.Issuer{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListIssuer(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListIssuer(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchIssuer(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchIssuer(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&certmanagerv1.Issuer{},
@@ -1505,11 +1505,11 @@ func (f *MonitoringCoreosComV1Informer) AlertmanagerInformer() cache.SharedIndex
 	return f.cache.Write(&monitoringv1.Alertmanager{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListAlertmanager(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListAlertmanager(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchAlertmanager(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchAlertmanager(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&monitoringv1.Alertmanager{},
@@ -1527,11 +1527,11 @@ func (f *MonitoringCoreosComV1Informer) PodMonitorInformer() cache.SharedIndexIn
 	return f.cache.Write(&monitoringv1.PodMonitor{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListPodMonitor(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListPodMonitor(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchPodMonitor(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchPodMonitor(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&monitoringv1.PodMonitor{},
@@ -1549,11 +1549,11 @@ func (f *MonitoringCoreosComV1Informer) ProbeInformer() cache.SharedIndexInforme
 	return f.cache.Write(&monitoringv1.Probe{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListProbe(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListProbe(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchProbe(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchProbe(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&monitoringv1.Probe{},
@@ -1571,11 +1571,11 @@ func (f *MonitoringCoreosComV1Informer) PrometheusInformer() cache.SharedIndexIn
 	return f.cache.Write(&monitoringv1.Prometheus{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListPrometheus(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListPrometheus(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchPrometheus(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchPrometheus(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&monitoringv1.Prometheus{},
@@ -1593,11 +1593,11 @@ func (f *MonitoringCoreosComV1Informer) PrometheusRuleInformer() cache.SharedInd
 	return f.cache.Write(&monitoringv1.PrometheusRule{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListPrometheusRule(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListPrometheusRule(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchPrometheusRule(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchPrometheusRule(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&monitoringv1.PrometheusRule{},
@@ -1615,11 +1615,11 @@ func (f *MonitoringCoreosComV1Informer) ServiceMonitorInformer() cache.SharedInd
 	return f.cache.Write(&monitoringv1.ServiceMonitor{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListServiceMonitor(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListServiceMonitor(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchServiceMonitor(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchServiceMonitor(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&monitoringv1.ServiceMonitor{},
@@ -1637,11 +1637,11 @@ func (f *MonitoringCoreosComV1Informer) ThanosRulerInformer() cache.SharedIndexI
 	return f.cache.Write(&monitoringv1.ThanosRuler{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListThanosRuler(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListThanosRuler(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchThanosRuler(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchThanosRuler(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&monitoringv1.ThanosRuler{},
