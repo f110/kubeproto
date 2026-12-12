@@ -927,11 +927,11 @@ func (f *BlogV1alpha1Informer) BlogInformer() cache.SharedIndexInformer {
 	return f.cache.Write(&blogv1alpha1.Blog{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListBlog(context.TODO(), metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListBlog(ctx, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchBlog(context.TODO(), metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchBlog(ctx, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&blogv1alpha1.Blog{},
@@ -949,11 +949,11 @@ func (f *BlogV1alpha1Informer) PostInformer() cache.SharedIndexInformer {
 	return f.cache.Write(&blogv1alpha1.Post{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListPost(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListPost(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchPost(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchPost(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&blogv1alpha1.Post{},
@@ -989,11 +989,11 @@ func (f *BlogV1alpha2Informer) AuthorInformer() cache.SharedIndexInformer {
 	return f.cache.Write(&blogv1alpha2.Author{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListAuthor(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListAuthor(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchAuthor(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchAuthor(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&blogv1alpha2.Author{},
@@ -1011,11 +1011,11 @@ func (f *BlogV1alpha2Informer) BlogInformer() cache.SharedIndexInformer {
 	return f.cache.Write(&blogv1alpha2.Blog{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListBlog(context.TODO(), metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListBlog(ctx, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchBlog(context.TODO(), metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchBlog(ctx, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&blogv1alpha2.Blog{},
@@ -1033,11 +1033,11 @@ func (f *BlogV1alpha2Informer) PostInformer() cache.SharedIndexInformer {
 	return f.cache.Write(&blogv1alpha2.Post{}, func() cache.SharedIndexInformer {
 		return cache.NewSharedIndexInformer(
 			&cache.ListWatch{
-				ListFunc: func(options k8smetav1.ListOptions) (runtime.Object, error) {
-					return f.client.ListPost(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				ListWithContextFunc: func(ctx context.Context, options k8smetav1.ListOptions) (runtime.Object, error) {
+					return f.client.ListPost(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
-				WatchFunc: func(options k8smetav1.ListOptions) (watch.Interface, error) {
-					return f.client.WatchPost(context.TODO(), f.namespace, metav1.ListOptionsFromUpstream(options))
+				WatchFuncWithContext: func(ctx context.Context, options k8smetav1.ListOptions) (watch.Interface, error) {
+					return f.client.WatchPost(ctx, f.namespace, metav1.ListOptionsFromUpstream(options))
 				},
 			},
 			&blogv1alpha2.Post{},
